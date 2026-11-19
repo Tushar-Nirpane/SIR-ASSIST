@@ -251,3 +251,13 @@ These are **explicitly out of scope** for this P0 build but the architecture is 
 | `DUPLICATE_WINDOW_MINUTES` | No | `60` | Dedup window for applicant submissions |
 
 App **fails fast on startup** if `DATABASE_URL` or `CORS_ORIGIN` are missing.
+
+---
+
+## 👥 Contributors
+
+| Contributor | Role |
+| :--- | :--- |
+| [**Tushar Nirpane**](https://github.com/Tushar-Nirpane) | Author & maintainer |
+| **MD Aayaan Pathan** | Contributor |
+| [**Uzzam Naik**](https://github.com/uzzam08-stack) | Contributor |
