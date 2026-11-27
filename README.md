@@ -254,6 +254,33 @@ App **fails fast on startup** if `DATABASE_URL` or `CORS_ORIGIN` are missing.
 
 ---
 
+## 🔌 Deployment Wiring
+
+The frontend never talks to the API host directly: every browser call goes to
+`/api/v1/*` on the frontend origin and Next.js rewrites it to the FastAPI
+service. Two settings keep the two deployments connected.
+
+| Where | Variable | Value |
+|-------|----------|-------|
+| Vercel (frontend) | `BACKEND_URL` | Public origin of the Railway API, e.g. `https://sir-assist-api-production-367eae5e.up.railway.app` |
+| Railway (backend) | `CORS_ORIGIN` | Frontend origin, e.g. `https://sir-assist-phi.vercel.app` |
+
+`BACKEND_URL` is read at build time, so **changing it requires a redeploy of the
+frontend**. A production build that finds no usable value (missing, `localhost`
+or a `*.railway.internal` host, which Vercel's edge refuses with
+`DNS_HOSTNAME_RESOLVED_PRIVATE`) falls back to `DEPLOYED_API_ORIGIN` in
+`frontend/next.config.mjs`. Updating a Railway service domain therefore means
+touching that constant or setting `BACKEND_URL`.
+
+Verify a deployment end to end:
+
+```bash
+curl -s https://<frontend-domain>/api/v1/health
+# {"status":"ok","database":"ok","legacy_roll_count":520,...}
+```
+
+---
+
 ## 👥 Contributors
 
 | Contributor | Role |

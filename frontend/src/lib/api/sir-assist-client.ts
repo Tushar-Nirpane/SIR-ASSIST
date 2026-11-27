@@ -39,12 +39,10 @@ export interface LineageSearchResponse {
 }
 
 export interface DobEligibilityResponse {
-  date_of_birth: string;
-  bracket_name: string;
-  is_eligible: boolean;
-  cutoff_date: string;
-  documents_required: string[];
-  notes: string | null;
+  bracket: string;
+  description: string;
+  required_documents: string[];
+  notes: string;
 }
 
 export interface HealthResponse {
